@@ -146,10 +146,13 @@ export async function sendChatMessage(
   if (chatContext) {
     lines.push(...formatChatContext(chatContext));
     lines.push('ユーザーが「この単語」「この問題」「この章」などと言った場合は、上記を指します。');
+    lines.push('上記の正解・解説と矛盾しない説明をしてください。');
     lines.push('');
   }
   if (ragContext) {
-    lines.push('以下はアプリ内の関連する学習データです。質問に関係する場合のみ参考にしてください:');
+    lines.push(
+      '以下はアプリ内の関連する学習データです。質問に関係する場合のみ参考にし、参考にするときはここに書かれた正解・解説と矛盾しない説明をしてください:',
+    );
     lines.push(ragContext);
     lines.push('');
   }
