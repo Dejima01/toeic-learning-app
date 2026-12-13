@@ -236,12 +236,10 @@ function ChatBotFigure() {
           {/* 開いたチャット欄 */}
           <div className="flex flex-col gap-1.5 px-3 py-2 text-xs leading-snug">
             <span className="max-w-[80%] self-end rounded-2xl bg-sky-200 px-3 py-1.5 text-gray-800 dark:bg-sky-800 dark:text-gray-100">
-              この単語の例文をもう1つ教えて
+              過去の話なのに、なんで would be になるの？
             </span>
             <span className="max-w-[85%] self-start rounded-2xl bg-gray-200 px-3 py-1.5 text-gray-800 dark:bg-gray-700 dark:text-gray-200">
-              I will attend the meeting tomorrow.
-              <br />
-              （明日の会議に出席します）
+              文末の now がポイントです。過去にしなかったことが「今」に影響している形なので、if 節は過去完了、主節は今の状態を表す would be になります。
             </span>
           </div>
         </div>
@@ -434,8 +432,8 @@ const SLIDES: Slide[] = [
         <span className="mb-1 block font-bold text-sky-600 dark:text-sky-400">
           分からないことがあっても、辞書や検索を開かずにアプリの中で調べ物が完結します。
         </span>
-        画面右上の吹き出しボタンから、単語の意味・例文・文法の解説などを日本語で質問できます。
-        いま開いている章や問題を踏まえて答えるので、「この単語」「この問題」で通じます。
+        「なんでこうなるの？」をうまく言葉にできなくても、気になった形をそのまま書けば大丈夫。
+        アプリで学んだ問題や解説と食い違わないように説明します。画面右上の吹き出しボタンから質問できます。
         <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400">
           ※ 回答は短め（150文字程度）です。画面を移動すると会話はリセットされます
         </span>
