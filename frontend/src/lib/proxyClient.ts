@@ -140,7 +140,7 @@ export async function sendChatMessage(
   const viewingId = contextItemId(chatContext);
   const ragContext = await retrieveContext(newMessage, new Set(viewingId ? [viewingId] : []));
   const lines: string[] = [
-    'あなたはTOEIC学習を支援するAIアシスタントです。英語学習に関する質問に日本語で答えてください。回答は必ず150文字以内にしてください。前置きや余分な説明は省き、要点だけを簡潔に答えてください。',
+    'あなたはTOEIC学習を支援するAIアシスタントです。英語学習に関する質問に日本語で答えてください。回答は必ず150文字以内にしてください。前置きや余分な説明は省き、要点だけを簡潔に答えてください。回答の最後に文字数を書かないでください。',
     '',
   ];
   if (chatContext) {
@@ -167,5 +167,14 @@ export async function sendChatMessage(
   if (res.status === 401) throw new Error('ログインし直してください');
   if (!res.ok) throw new Error(`Proxy error: ${res.status}`);
   const data = await res.json();
-  return data.result as string;
+  return stripCharCount(data.result as string);
+}
+
+// 「150文字以内」の指示を受けて、モデルが末尾に「（148文字）」などを書き添えることがある
+const TRAILING_CHAR_COUNT =
+  /(?:[（(【[]\s*(?:約|計|全)?\s*\d{1,4}\s*(?:文字|字)(?:程度|以内|未満)?\s*[）)】\]]|文字数\s*[:：]?\s*(?:約)?\s*\d{1,4}\s*(?:文字|字)?)\s*$/;
+
+/** 回答の末尾にある文字数の表示を取り除く（本文中の「6文字以上」などは残す） */
+export function stripCharCount(text: string): string {
+  return text.replace(TRAILING_CHAR_COUNT, '').trimEnd();
 }
