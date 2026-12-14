@@ -19,3 +19,5 @@ english-learnig-app/
 firebase-debug.log
 firebase-debug.*.log
 data/badges_backup/
+# 就活用の個人資料（ポートフォリオとして見せるリポジトリには含めない）
+TOEIC*_ES面接_*.md
