@@ -33,6 +33,25 @@
       "queryScope": "COLLECTION",
       "fields": [
         { "fieldPath": "hidden", "order": "ASCENDING" },
+        { "fieldPath": "longest", "order": "ASCENDING" },
+        { "fieldPath": "longestReachedAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "leaderboard",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "hidden", "order": "ASCENDING" },
+        { "fieldPath": "lastActiveDay", "order": "ASCENDING" },
+        { "fieldPath": "streak", "order": "ASCENDING" },
+        { "fieldPath": "streakReachedAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "leaderboard",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "hidden", "order": "ASCENDING" },
         { "fieldPath": "longest", "order": "ASCENDING" }
       ]
     }
